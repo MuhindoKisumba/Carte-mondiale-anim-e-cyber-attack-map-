@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<script src="https://unpkg.com/globe.gl"></script>
+</head>
+<body>
+<div id="globe"></div>
+
+<script>
+const world = Globe()(document.getElementById('globe'))
+    .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
+    .backgroundColor('#000');
+
+async function loadData() {
+    const res = await fetch("http://localhost:5000/attacks");
+    const data = await res.json();
+
+    const points = data.map(d => ({
+        lat: Math.random()*180-90,
+        lng: Math.random()*360-180,
+        size: 0.5,
+        color: "red"
+    }));
+
+    world.pointsData(points)
+        .pointAltitude(0.02)
+        .pointColor("color");
+}
+
+setInterval(loadData, 2000);
+</script>
+</body>
+</html>
